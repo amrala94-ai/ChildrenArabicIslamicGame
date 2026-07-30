@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFFDF7;
+  --color-honey: #FFB74D;
+  --color-coral: #FF8A80;
+  --color-sky: #81D4FA;
+  --color-grass: #81C784;
+  --color-sun: #FFD54F;
+  --color-berry: #CE93D8;
+  --color-ocean: #64B5F6;
+  --color-peach: #FFAB91;
+  --color-mint: #80CBC4;
+  --color-cloud: #F5F5F5;
+  --color-ink: #37474F;
+  --color-star: #FFC107;
+
+  --font-family-sans: 'Cairo', system-ui, sans-serif;
+
+  --radius-game: 1.25rem;
+  --radius-button: 1rem;
+  --radius-card: 1.5rem;
+
+  --spacing-touch: 3.5rem;
+  --spacing-touch-lg: 4.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family-sans);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+/* Allow text selection in specific areas */
+.selectable {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Prevent scroll when dragging on canvas */
+.dragging,
+.tracing {
+  touch-action: none;
+}
+
+/* Star animation */
+@keyframes star-pop {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  50% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.animate-star-pop {
+  animation: star-pop 0.5s ease-out forwards;
+}
+
+/* Shake for incorrect answers */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Bounce for correct answers */
+@keyframes bounce-correct {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.animate-bounce-correct {
+  animation: bounce-correct 0.3s ease-in-out;
+}

@@ -1,0 +1,24 @@
+{
+  "name": "تعلم العربية",
+  "short_name": "تعلم العربية",
+  "description": "لعبة تعليمية لتعلم اللغة العربية للأطفال",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape-primary",
+  "background_color": "#FFFDF7",
+  "theme_color": "#4CAF50",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
